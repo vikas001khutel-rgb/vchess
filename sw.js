@@ -1,7 +1,8 @@
-const CACHE_NAME = 'vchess-offline-v1';
+const CACHE_NAME = 'vchess-offline-v2';
 const ASSETS = [
   './',
   './index.html',
+  './puzzles.json',
   './manifest.webmanifest',
   './apple-touch-icon.png',
   './icon-192.png',
@@ -26,16 +27,35 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  event.respondWith(
-    caches.match(event.request).then((cached) =>
-      cached ||
+
+  // Network-first for HTML & puzzles.json so installed iPhones auto-receive updates online
+  const isDynamic =
+    event.request.mode === 'navigate' ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('puzzles.json');
+
+  if (isDynamic) {
+    event.respondWith(
       fetch(event.request)
         .then((res) => {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(event.request).then((cached) =>
+      cached ||
+      fetch(event.request).then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        return res;
+      })
     )
   );
 });
