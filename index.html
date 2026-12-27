@@ -12,7 +12,6 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%2381b64c%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2220%22%20r%3D%229.5%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M22%2030h20c2%200%203%202.5%201.5%204l-2.5%202.5c1.5%207%207%2012.5%209.5%2018%201%202-.5%205.5-3.5%205.5H17c-3%200-4.5-3.5-3.5-5.5%202.5-5.5%208-11%209.5-18L20.5%2034c-1.5-1.5-.5-4%201.5-4Z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E" />
   <title>Vchess — Offline Chess Studio</title>
-  <meta name="description" content="Vchess — Studio-quality Chess.com-inspired offline chess app with custom 3D hero artwork, Home, Play, Puzzles Hub &amp; Rush, Learn Hub, Analysis, Explorer, Insights, Vision Trainer, Drills, and AI Bots." />
   <style>:root {
   --bg-app: #302e2b;
   --bg-rail: #262421;
@@ -962,23 +961,10 @@ svg { display: block; }
   .toast-stack { left: 14px; right: 14px; bottom: 76px; }
 }
 
-/* iOS Safari PWA Safe Areas & Native Feel */
-html, body {
-  -webkit-tap-highlight-color: transparent;
-  -webkit-touch-callout: none;
-  overscroll-behavior: none;
-}
-.top-bar {
-  padding-top: max(10px, env(safe-area-inset-top));
-}
-.bottom-nav {
-  padding-bottom: max(8px, env(safe-area-inset-bottom));
-}
-@media (max-width: 820px) {
-  .stage {
-    padding-bottom: calc(70px + env(safe-area-inset-bottom));
-  }
-}
+html, body { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; overscroll-behavior: none; }
+.top-bar { padding-top: max(10px, env(safe-area-inset-top)); }
+.bottom-nav { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+@media (max-width: 820px) { .stage { padding-bottom: calc(70px + env(safe-area-inset-bottom)); } }
 </style>
 </head>
 <body>
@@ -4402,11 +4388,20 @@ if (typeof self !== 'undefined') {
 
     // Puzzle / Rush state
     puzzleMotif: 'All',
+    puzzleMinRating: 400,
+    puzzleMaxRating: 2800,
     puzzleIdx: 0,
+    puzzlePack: [],
+    retryPuzzleObjects: [],
     activePuzzle: PUZZLES[0],
     puzzleGame: new ChessGame(PUZZLES[0].fen),
+    puzzleStartFen: PUZZLES[0].fen,
+    puzzlePlayerColor: 'w',
+    puzzleValidationLine: PUZZLES[0].moves || [],
     puzzleStep: 0,
     puzzleStatus: 'active',
+    puzzleSetupTimer: null,
+    lastPuzzleDelta: 0,
     puzzleFeedback: 'White to move — find the best tactic!',
     solvedPuzzleIds: [],
     rushActive: false,
@@ -4492,12 +4487,34 @@ if (typeof self !== 'undefined') {
   }
 
   function getBot() { return BOTS.find(b => b.id === state.selectedBotId) || BOTS[2]; }
-  function allPuzzles() { return [...PUZZLES, ...state.customPuzzles]; }
+  function normTheme(t) {
+    return String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+  function allPuzzles() {
+    const map = new Map();
+    for (const p of [...state.puzzlePack, ...PUZZLES, ...state.customPuzzles]) {
+      if (p && p.id && !map.has(p.id)) map.set(p.id, p);
+    }
+    return [...map.values()];
+  }
   function filteredPuzzles() {
-    const all = allPuzzles();
-    if (state.puzzleMotif === 'All') return all;
-    if (state.puzzleMotif === 'Retry Mistakes') return all.filter(p => state.retryQueue.includes(p.id));
-    return all.filter(p => (p.themes || []).includes(state.puzzleMotif));
+    if (state.puzzleMotif === 'Retry Mistakes') {
+      const ids = new Set(state.retryQueue);
+      const fromObjs = (state.retryPuzzleObjects || []).filter(p => p && ids.has(p.id));
+      const seen = new Set(fromObjs.map(p => p.id));
+      const extra = allPuzzles().filter(p => ids.has(p.id) && !seen.has(p.id));
+      return [...fromObjs, ...extra];
+    }
+    const target = normTheme(state.puzzleMotif);
+    return allPuzzles().filter(p => {
+      if (target !== 'all') {
+        const has = (p.themes || []).some(t => normTheme(t) === target);
+        if (!has) return false;
+      }
+      if (typeof state.puzzleMinRating === 'number' && p.rating < state.puzzleMinRating) return false;
+      if (typeof state.puzzleMaxRating === 'number' && p.rating > state.puzzleMaxRating) return false;
+      return true;
+    });
   }
   function inBook(fen) {
     const p = fen.split(' ');
@@ -4555,7 +4572,7 @@ if (typeof self !== 'undefined') {
 
   function getFlipped() {
     if (state.hub === 'more' && state.sub === 'analysis') return state.reviewBoardFlipped;
-    if (state.hub === 'puzzles' && state.activePuzzle) return state.activePuzzle.fen.split(' ')[1] === 'b';
+    if (state.hub === 'puzzles' && state.activePuzzle) return state.puzzlePlayerColor === 'b';
     if (state.hub === 'learn' && state.activeLesson) {
       const g = new ChessGame(state.activeLesson.fen);
       for (const st of state.activeLesson.steps) { if (st.move) return g.turn() === 'b'; if (st.oppMove) g.move(st.oppMove); }
@@ -4803,27 +4820,177 @@ if (typeof self !== 'undefined') {
   }
 
   // =========================================================================
-  // PUZZLES & PUZZLE RUSH
+  // PUZZLES, LICHESS DAILY API & PUZZLE RUSH
   // =========================================================================
-  function openPuzzle(idx, rushMode) {
-    const list = rushMode ? allPuzzles() : filteredPuzzles();
-    if (!list.length) {
-      state.activePuzzle = null;
-      state.puzzleFeedback = 'No puzzles match this filter yet.';
-      state.hub = 'puzzles'; state.sub = 'board'; render(); return;
+  function calcPuzzleDelta(userRating, puzzleRating, solved) {
+    const expected = 1 / (1 + Math.pow(10, (puzzleRating - userRating) / 400));
+    const raw = Math.round(32 * ((solved ? 1 : 0) - expected));
+    return solved ? Math.max(4, raw) : Math.min(-4, raw);
+  }
+
+  function preparePuzzle(pz) {
+    const rawSolution = pz.solution || pz.moves || [];
+    const initialPly = typeof pz.initialPly === 'number' ? pz.initialPly : 0;
+    let tokens = [];
+    let preGame;
+    if (pz.pgn && pz.pgn.trim()) {
+      const parsed = ChessGame.parsePgn(pz.pgn);
+      tokens = parsed.moves.map(m => m.uci);
+      preGame = new ChessGame(parsed.initialFen || pz.fen || START_FEN);
+      const lim = Math.min(initialPly, tokens.length);
+      for (let i = 0; i < lim; i++) {
+        if (!preGame.move(tokens[i])) break;
+      }
+    } else {
+      preGame = new ChessGame(pz.fen || START_FEN);
     }
-    state.puzzleIdx = ((idx % list.length) + list.length) % list.length;
-    state.activePuzzle = list[state.puzzleIdx];
-    state.puzzleGame = new ChessGame(state.activePuzzle.fen);
+
+    const preSetupFen = preGame.fen();
+    if (!rawSolution.length) {
+      return { preSetupFen, startFen: preSetupFen, setupUci: null, setupSan: null, validationLine: [], playerColor: preGame.turn() };
+    }
+
+    // Case 1: solution[0] is opponent's setup move from `initialPly` (local puzzles.json spec)
+    const trySetup = new ChessGame(preSetupFen);
+    const dSetup = trySetup.move(rawSolution[0]);
+    if (dSetup && rawSolution.length >= 2) {
+      const nextPgnUci = tokens[initialPly];
+      if (nextPgnUci && nextPgnUci !== dSetup.uci) {
+        // Detect live Lichess /api/puzzle/daily where PGN already contains setup move at tokens[initialPly]
+        const lTry = new ChessGame(preSetupFen);
+        const lSetup = lTry.move(nextPgnUci);
+        if (lSetup) {
+          const checkSol0 = new ChessGame(lTry.fen());
+          if (checkSol0.move(rawSolution[0])) {
+            return {
+              preSetupFen, startFen: lTry.fen(),
+              setupUci: lSetup.uci, setupSan: lSetup.san,
+              validationLine: rawSolution.slice(),
+              playerColor: lTry.turn()
+            };
+          }
+        }
+      }
+      return {
+        preSetupFen, startFen: trySetup.fen(),
+        setupUci: dSetup.uci, setupSan: dSetup.san,
+        validationLine: rawSolution.slice(1),
+        playerColor: trySetup.turn()
+      };
+    }
+
+    // Case 2: Live Lichess API fallback where tokens[initialPly] is setup move
+    const nextPgnUci = tokens[initialPly];
+    if (nextPgnUci) {
+      const lTry = new ChessGame(preSetupFen);
+      const lSetup = lTry.move(nextPgnUci);
+      if (lSetup) {
+        return {
+          preSetupFen, startFen: lTry.fen(),
+          setupUci: lSetup.uci, setupSan: lSetup.san,
+          validationLine: rawSolution.slice(),
+          playerColor: lTry.turn()
+        };
+      }
+    }
+
+    // Case 3: Direct FEN puzzle (built-in starter pack)
+    return {
+      preSetupFen, startFen: preSetupFen,
+      setupUci: null, setupSan: null,
+      validationLine: rawSolution.slice(),
+      playerColor: preGame.turn()
+    };
+  }
+
+  function startPreparedPuzzle(pz, rushMode) {
+    if (state.puzzleSetupTimer) { clearTimeout(state.puzzleSetupTimer); state.puzzleSetupTimer = null; }
+    const prep = preparePuzzle(pz);
+    state.activePuzzle = pz;
+    state.puzzleStartFen = prep.startFen;
+    state.puzzlePlayerColor = prep.playerColor;
+    state.puzzleValidationLine = prep.validationLine;
     state.puzzleStep = 0;
     state.puzzleStatus = 'active';
     state.hintArrow = null;
     state.selectedSq = null;
     state.legalTargets = [];
-    state.puzzleFeedback = `${state.activePuzzle.fen.split(' ')[1] === 'w' ? 'White' : 'Black'} to move — find the best tactic!`;
     state.hub = 'puzzles';
     state.sub = rushMode ? 'rush' : 'board';
+
+    if (prep.setupUci && prep.setupUci.length >= 4) {
+      state.puzzleGame = new ChessGame(prep.preSetupFen);
+      state.puzzleFeedback = 'Watching opponent’s setup move...';
+      render();
+      state.puzzleSetupTimer = setTimeout(() => {
+        state.puzzleGame = new ChessGame(prep.startFen);
+        const lastRec = { from: prep.setupUci.slice(0, 2), to: prep.setupUci.slice(2, 4), san: prep.setupSan || prep.setupUci };
+        state.puzzleGame.history.push(lastRec);
+        playSfx(lastRec, state.puzzleGame);
+        state.puzzleFeedback = `${prep.playerColor === 'w' ? 'White' : 'Black'} to move (after ${prep.setupSan || prep.setupUci}) — find the best tactic!`;
+        render();
+      }, 420);
+    } else {
+      state.puzzleGame = new ChessGame(prep.startFen);
+      state.puzzleFeedback = `${prep.playerColor === 'w' ? 'White' : 'Black'} to move — find the best tactic!`;
+      render();
+    }
+  }
+
+  async function openDailyLichessPuzzle() {
+    state.hub = 'puzzles';
+    state.sub = 'board';
+    state.puzzleFeedback = 'Fetching Lichess Daily Puzzle...';
     render();
+    try {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const t = ctrl ? setTimeout(() => ctrl.abort(), 5500) : null;
+      const res = await fetch('https://lichess.org/api/puzzle/daily', {
+        headers: { Accept: 'application/json' },
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (t) clearTimeout(t);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data?.puzzle?.solution?.length || !data?.game?.pgn) throw new Error('Invalid response');
+      const daily = {
+        id: 'lichess-' + data.puzzle.id,
+        title: 'Lichess Daily #' + data.puzzle.id,
+        pgn: data.game.pgn,
+        initialPly: data.puzzle.initialPly,
+        solution: data.puzzle.solution,
+        rating: data.puzzle.rating || 1500,
+        themes: data.puzzle.themes || ['Daily'],
+        hint: 'Look for the sharpest forcing sequence (' + ((data.puzzle.themes || []).slice(0, 2).join(', ') || 'tactics') + ').',
+        explanation: 'Official Lichess Daily Puzzle (rated ' + (data.puzzle.rating || 1500) + ').',
+        source: 'lichess-daily'
+      };
+      await DB.setMeta('cachedDailyPuzzle', daily);
+      toast('Loaded live Lichess Daily Puzzle!', '#81b64c');
+      startPreparedPuzzle(daily, false);
+    } catch {
+      const cached = await DB.getMeta('cachedDailyPuzzle', null);
+      if (cached) {
+        toast('Offline — loaded cached Lichess Daily Puzzle.', '#fa9f1b');
+        startPreparedPuzzle(cached, false);
+      } else {
+        toast('Offline — loaded local puzzle pack.', '#fa9f1b');
+        openPuzzle(0, false);
+      }
+    }
+  }
+
+  function openPuzzle(idx, rushMode) {
+    const list = rushMode ? allPuzzles() : filteredPuzzles();
+    if (!list.length) {
+      state.activePuzzle = null;
+      state.puzzleFeedback = state.puzzleMotif === 'Retry Mistakes'
+        ? 'Retry Mistakes queue is empty — great job!'
+        : 'No puzzles match this filter yet.';
+      state.hub = 'puzzles'; state.sub = 'board'; render(); return;
+    }
+    state.puzzleIdx = ((idx % list.length) + list.length) % list.length;
+    startPreparedPuzzle(list[state.puzzleIdx], rushMode);
   }
 
   function startPuzzleRush() {
@@ -4832,7 +4999,8 @@ if (typeof self !== 'undefined') {
     state.rushTime = 180;
     state.rushStrikes = 0;
     state.rushScore = 0;
-    openPuzzle(Math.floor(Math.random() * PUZZLES.length), true);
+    const list = allPuzzles();
+    openPuzzle(Math.floor(Math.random() * Math.max(1, list.length)), true);
     state.rushTimer = setInterval(() => {
       if (!state.rushActive || state.hub !== 'puzzles' || state.sub !== 'rush') { clearInterval(state.rushTimer); return; }
       state.rushTime--;
@@ -4849,18 +5017,22 @@ if (typeof self !== 'undefined') {
   async function handlePuzzleMove(from, to, promo) {
     if (!state.activePuzzle || state.puzzleStatus === 'solved') return;
     if (state.sub === 'rush' && !state.rushActive) return;
-    const expected = state.activePuzzle.moves[state.puzzleStep];
+    const expected = state.puzzleValidationLine[state.puzzleStep];
+    if (!expected) return;
     const tmp = new ChessGame(state.puzzleGame.fen());
     const att = tmp.move({ from, to, promotion: promo });
     if (!att) return;
 
-    const ok = att.san.replace(/[+#]+$/g, '') === expected.replace(/[+#]+$/g, '') || tmp.isCheckmate();
+    const cleanExp = String(expected).replace(/[+#]+$/g, '').toLowerCase();
+    const cleanSan = att.san.replace(/[+#]+$/g, '').toLowerCase();
+    const ok = att.uci.toLowerCase() === cleanExp || cleanSan === cleanExp || tmp.isCheckmate();
+
     if (ok) {
       const rec = state.puzzleGame.move({ from, to, promotion: promo });
       playSfx(rec, state.puzzleGame);
       state.puzzleStep++;
       state.selectedSq = null; state.legalTargets = []; state.hintArrow = null;
-      if (state.puzzleStep >= state.activePuzzle.moves.length || state.puzzleGame.isCheckmate()) {
+      if (state.puzzleStep >= state.puzzleValidationLine.length || state.puzzleGame.isCheckmate()) {
         state.puzzleStatus = 'solved';
         Sound.play('correct', state.settings.sound);
         if (!state.solvedPuzzleIds.includes(state.activePuzzle.id)) {
@@ -4868,9 +5040,11 @@ if (typeof self !== 'undefined') {
           await DB.setMeta('solvedPuzzleIds', state.solvedPuzzleIds);
         }
         state.retryQueue = state.retryQueue.filter(id => id !== state.activePuzzle.id);
+        state.retryPuzzleObjects = (state.retryPuzzleObjects || []).filter(p => p && p.id !== state.activePuzzle.id);
         state.puzzleStreak++;
-        const gain = Math.max(8, Math.round(24 + (state.activePuzzle.rating - state.puzzleRating) / 30));
-        state.puzzleRating += gain;
+        const delta = calcPuzzleDelta(state.puzzleRating, state.activePuzzle.rating || 1200, true);
+        state.puzzleRating += delta;
+        state.lastPuzzleDelta = delta;
         await saveAttempt(state.activePuzzle, true);
         if (state.sub === 'rush') {
           state.rushScore++;
@@ -4878,14 +5052,14 @@ if (typeof self !== 'undefined') {
           setTimeout(() => openPuzzle(state.puzzleIdx + 1, true), 480);
           return;
         }
-        state.puzzleFeedback = `Solved! +${gain} rating. ${state.activePuzzle.explanation}`;
-        toast(`Solved! +${gain} Rating`, '#81b64c');
+        state.puzzleFeedback = `Solved! +${delta} rating. ${state.activePuzzle.explanation || ''}`.trim();
+        toast(`Solved! +${delta} Rating`, '#81b64c');
         render();
       } else {
         state.puzzleFeedback = 'Best move! Continue...';
         render();
         setTimeout(() => {
-          const opp = state.activePuzzle.moves[state.puzzleStep];
+          const opp = state.puzzleValidationLine[state.puzzleStep];
           if (opp && state.puzzleGame) { const o = state.puzzleGame.move(opp); if (o) playSfx(o, state.puzzleGame); state.puzzleStep++; render(); }
         }, 420);
       }
@@ -4908,22 +5082,28 @@ if (typeof self !== 'undefined') {
     if (state.puzzleStatus === 'active') {
       state.puzzleStatus = 'failed';
       state.puzzleStreak = 0;
-      state.puzzleRating = Math.max(400, state.puzzleRating - 16);
+      const delta = calcPuzzleDelta(state.puzzleRating, state.activePuzzle.rating || 1200, false);
+      state.puzzleRating = Math.max(400, state.puzzleRating + delta);
+      state.lastPuzzleDelta = delta;
       if (!state.retryQueue.includes(state.activePuzzle.id)) state.retryQueue.push(state.activePuzzle.id);
+      if (!(state.retryPuzzleObjects || []).some(p => p && p.id === state.activePuzzle.id)) {
+        state.retryPuzzleObjects = [state.activePuzzle, ...(state.retryPuzzleObjects || [])];
+      }
       await saveAttempt(state.activePuzzle, false);
-      state.puzzleFeedback = `Incorrect (${att.san}). Added to Retry Mistakes! Click Hint to learn.`;
+      state.puzzleFeedback = `Incorrect (${att.san}) · ${delta} rating. Saved to Retry Mistakes!`;
     }
     state.selectedSq = null; state.legalTargets = [];
     render();
   }
 
   async function saveAttempt(pz, solved) {
-    const a = { id: 'att-' + Date.now() + Math.random().toString(36).slice(2, 5), puzzleId: pz.id, themes: pz.themes || [], solved, rating: state.puzzleRating, date: new Date().toISOString() };
+    const a = { id: 'att-' + Date.now() + Math.random().toString(36).slice(2, 5), puzzleId: pz.id, themes: pz.themes || [], solved, rating: state.puzzleRating, ratingDelta: state.lastPuzzleDelta, date: new Date().toISOString() };
     state.attempts.push(a);
     await DB.put('attempts', a);
     await DB.setMeta('puzzleRating', state.puzzleRating);
     await DB.setMeta('puzzleStreak', state.puzzleStreak);
     await DB.setMeta('retryQueue', state.retryQueue);
+    await DB.setMeta('retryPuzzleObjects', state.retryPuzzleObjects);
   }
 
   async function importPuzzlesText(text) {
@@ -5529,10 +5709,11 @@ if (typeof self !== 'undefined') {
   function renderPuzzleBoard() {
     const pz = state.activePuzzle;
     const list = state.sub === 'rush' ? allPuzzles() : filteredPuzzles();
-    const solverSide = pz ? pz.fen.split(' ')[1] : 'w';
-    const topInfo = { name: solverSide === 'w' ? 'Opponent' : 'Opponent', rating: pz?.rating, avatar: getBotAvatar('rohan-1700') };
+    const solverSide = state.puzzlePlayerColor || 'w';
+    const topInfo = { name: 'Opponent', rating: pz?.rating, avatar: getBotAvatar('rohan-1700') };
     const botInfo = { name: `You (${solverSide === 'w' ? 'White' : 'Black'})`, rating: state.puzzleRating, avatar: getUserAvatar() };
     const isRush = state.sub === 'rush';
+    const deltaStr = state.lastPuzzleDelta ? ` (${state.lastPuzzleDelta > 0 ? '+' : ''}${state.lastPuzzleDelta})` : '';
 
     return `${renderTopBar(isRush ? 'Puzzle Rush' : (pz?.title || 'Puzzles'), 'puzzles')}
       <div class="board-workspace">
@@ -5548,7 +5729,7 @@ if (typeof self !== 'undefined') {
         })}
         <aside class="side-panel">
           <div class="panel-head">
-            <div><div class="panel-title">${isRush ? `Rush Score: ${state.rushScore}` : esc(pz?.title || 'Puzzles')}</div><div class="panel-sub">${isRush ? `Strikes: ${state.rushStrikes}/3` : `Rating ${state.puzzleRating} · Streak ${state.puzzleStreak}`}</div></div>
+            <div><div class="panel-title">${isRush ? `Rush Score: ${state.rushScore}` : esc(pz?.title || 'Puzzles')}</div><div class="panel-sub">${isRush ? `Strikes: ${state.rushStrikes}/3` : `Rating ${state.puzzleRating}${deltaStr} · Streak ${state.puzzleStreak}`}</div></div>
             ${isRush ? `<div id="rush-clock" class="clock-box active" style="font-size:15px;padding:4px 10px;">${fmtClock(state.rushTime)}</div>` : ''}
           </div>
           <div class="panel-body">
@@ -5559,7 +5740,11 @@ if (typeof self !== 'undefined') {
                 <button class="btn-chess-dark sm" id="btn-pz-hint">Hint</button>
                 <button class="btn-chess-primary sm" id="btn-pz-next">Next Puzzle</button>
               </div>
-              <div style="font-size:12px;color:var(--text-dim);">Puzzle ${state.puzzleIdx + 1} of ${list.length}</div>
+              <div class="grid-2">
+                <button class="btn-chess-dark sm teal" data-action="daily-puzzle">Lichess Daily</button>
+                <div style="font-size:12px;color:var(--text-dim);display:flex;align-items:center;justify-content:center;">Retry Queue: ${state.retryQueue.length}</div>
+              </div>
+              <div style="font-size:12px;color:var(--text-dim);">${pz.source === 'lichess-daily' ? 'Live Lichess Daily Puzzle' : `Puzzle ${state.puzzleIdx + 1} of ${list.length}`}</div>
             ` : `<div class="status-box warn">${esc(state.puzzleFeedback)}</div>`}
           </div>
         </aside>
@@ -5569,11 +5754,15 @@ if (typeof self !== 'undefined') {
   function renderPuzzlesCustom() {
     return `${renderTopBar('Custom Puzzles', 'puzzles')}
       <div class="page">
-        <div class="page-h"><h1>Custom Tactics &amp; Importer</h1><p>Filter by tactical motif or import Lichess CSV / JSON puzzle packs offline.</p></div>
+        <div class="page-h"><h1>Custom Tactics &amp; Importer</h1><p>Filter the local puzzles.json pack by motif &amp; rating, or import Lichess CSV / JSON.</p></div>
         <div class="card">
           <h3 style="margin-bottom:10px;">Filter by Motif</h3>
           <div class="pills">
             ${ALL_MOTIFS.map(m => `<button class="pill${state.puzzleMotif === m ? ' active' : ''}" data-motif="${esc(m)}">${esc(m)}${m === 'Retry Mistakes' && state.retryQueue.length ? ` (${state.retryQueue.length})` : ''}</button>`).join('')}
+          </div>
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="field"><label>Min Rating</label><input class="input" type="number" step="50" min="400" max="2800" id="pz-min-r" value="${state.puzzleMinRating}"></div>
+            <div class="field"><label>Max Rating</label><input class="input" type="number" step="50" min="400" max="3000" id="pz-max-r" value="${state.puzzleMaxRating}"></div>
           </div>
           <div style="margin-top:14px;"><button class="btn-chess-primary sm" data-action="solve-next-pz">Start Filtered Set (${filteredPuzzles().length})</button></div>
         </div>
@@ -5984,7 +6173,7 @@ if (typeof self !== 'undefined') {
     qAll('[data-back]', el => el.addEventListener('click', () => navigate(el.dataset.back, '')));
     qAll('[data-action]', el => el.addEventListener('click', () => {
       const a = el.dataset.action;
-      if (a === 'daily-puzzle') openPuzzle(0, false);
+      if (a === 'daily-puzzle') openDailyLichessPuzzle();
       else if (a === 'puzzle-rush') startPuzzleRush();
       else if (a === 'retry-mistakes') { state.puzzleMotif = 'Retry Mistakes'; openPuzzle(0, false); }
       else if (a === 'solve-next-pz') openPuzzle(state.puzzleIdx, false);
@@ -6086,16 +6275,21 @@ if (typeof self !== 'undefined') {
     // Puzzle controls
     const pzHint = () => {
       if (!state.activePuzzle) return;
-      const mv = window.ChessCore.parseSanMove(state.puzzleGame.state, state.activePuzzle.moves[state.puzzleStep]);
-      if (mv) { state.hintArrow = { from: mv.from, to: mv.to, color: '#fa9f1b' }; state.puzzleFeedback = 'Hint: ' + state.activePuzzle.hint; render(); }
+      const exp = state.puzzleValidationLine[state.puzzleStep];
+      if (!exp) return;
+      const mv = window.ChessCore.parseSanMove(state.puzzleGame.state, exp);
+      if (mv) { state.hintArrow = { from: mv.from, to: mv.to, color: '#fa9f1b' }; state.puzzleFeedback = 'Hint: ' + (state.activePuzzle.hint || 'Look at the highlighted square.'); render(); }
     };
     on('pz-back-hub', () => navigate('puzzles', ''));
     on('pz-hint', pzHint); on('btn-pz-hint', pzHint);
-    on('pz-restart', () => openPuzzle(state.puzzleIdx, state.sub === 'rush'));
+    on('pz-restart', () => state.activePuzzle ? startPreparedPuzzle(state.activePuzzle, state.sub === 'rush') : openPuzzle(state.puzzleIdx, state.sub === 'rush'));
     on('pz-next', () => openPuzzle(state.puzzleIdx + 1, state.sub === 'rush'));
     on('btn-pz-next', () => openPuzzle(state.puzzleIdx + 1, state.sub === 'rush'));
-    on('pz-practice', () => state.activePuzzle && startNewGame({ mode: 'bot', fen: state.activePuzzle.fen, playerColor: state.activePuzzle.fen.split(' ')[1] }));
+    on('pz-practice', () => state.activePuzzle && startNewGame({ mode: 'bot', fen: state.puzzleStartFen || state.puzzleGame.fen(), playerColor: state.puzzlePlayerColor || 'w' }));
     on('btn-pz-imp', () => importPuzzlesText(document.getElementById('pz-import-ta')?.value || ''));
+    const pMin = document.getElementById('pz-min-r'), pMax = document.getElementById('pz-max-r');
+    if (pMin) pMin.addEventListener('change', () => { state.puzzleMinRating = Number(pMin.value) || 400; render(); });
+    if (pMax) pMax.addEventListener('change', () => { state.puzzleMaxRating = Number(pMax.value) || 2800; render(); });
 
     // Lesson controls
     const lesHint = () => {
@@ -6190,7 +6384,15 @@ if (typeof self !== 'undefined') {
     state.puzzleRating = await DB.getMeta('puzzleRating', 1100);
     state.puzzleStreak = await DB.getMeta('puzzleStreak', 0);
     state.retryQueue = await DB.getMeta('retryQueue', []);
+    state.retryPuzzleObjects = await DB.getMeta('retryPuzzleObjects', []);
     state.visionBest = await DB.getMeta('visionBest', 0);
+    try {
+      const res = await fetch('./puzzles.json');
+      if (res.ok) {
+        const arr = await res.json();
+        if (Array.isArray(arr)) state.puzzlePack = arr;
+      }
+    } catch {}
   }
 
   async function boot() {
@@ -6202,12 +6404,14 @@ if (typeof self !== 'undefined') {
   else boot();
 })();
 </script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function() {
-    navigator.serviceWorker.register("./sw.js").catch(function() {});
-  });
-}
-</script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+      navigator.serviceWorker.register("./sw.js").then(function(reg) {
+        if (reg && reg.update) reg.update();
+      }).catch(function() {});
+    });
+  }
+  </script>
 </body>
 </html>
