@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vchess-offline-v2';
+const CACHE_NAME = 'vchess-offline-v3';
 const ASSETS = [
   './',
   './index.html',
