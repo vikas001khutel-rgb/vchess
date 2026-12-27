@@ -2919,7 +2919,7 @@ if (typeof self !== 'undefined') {
 })(typeof self !== 'undefined' ? self : this);
 </script>
   <script>/**
- * Vchess Curated Content (100% Verified by Node ChessCore test suite)
+ * Vchess Curated Content (28 Verified Lessons, 21 Verified Puzzles)
  */
 (function (root) {
   "use strict";
@@ -3834,6 +3834,361 @@ if (typeof self !== 'undefined') {
           "note": "From e6/d6/f6 your queen immediately delivers mate on g7, e7, or d7."
         }
       ]
+    },
+    {
+      "id": "fk-royal-rook",
+      "category": "Forks",
+      "title": "Knight Fork: King & Rook",
+      "difficulty": "Beginner",
+      "icon": "♞",
+      "duration": "2 min",
+      "summary": "Master the most common winning knight tactic: check the king and attack the rook together.",
+      "fen": "r3k3/pp3ppp/8/3N4/8/8/PPP2PPP/4K3 w - - 0 1",
+      "steps": [
+        {
+          "move": "Nc7+",
+          "instruction": "Jump your knight to c7 to check the king AND attack the rook on a8!",
+          "note": "Because the king is in check, Black MUST move the king and cannot save the rook."
+        },
+        {
+          "oppMove": "Kd7",
+          "note": "The king steps aside."
+        },
+        {
+          "move": "Nxa8",
+          "instruction": "Capture the rook on a8 for a winning advantage!",
+          "note": "Always look for squares two L-shapes away from two valuable enemy pieces."
+        }
+      ]
+    },
+    {
+      "id": "fk-queen-rook",
+      "category": "Forks",
+      "title": "Queen Fork: Check & Capture",
+      "difficulty": "Beginner",
+      "icon": "♛",
+      "duration": "2 min",
+      "summary": "Use the queen’s long reach to give check while simultaneously targeting an undefended piece.",
+      "fen": "8/8/8/8/4k2r/8/8/3Q2K1 w - - 0 1",
+      "steps": [
+        {
+          "move": "Qa4+",
+          "instruction": "Slide your queen to a4 — checking the king AND attacking the rook on h4!",
+          "note": "Horizontal forks along the 4th rank are easy to miss for opponents."
+        },
+        {
+          "oppMove": "Kf5",
+          "note": "Black moves the king out of check."
+        },
+        {
+          "move": "Qxh4",
+          "instruction": "Win the undefended rook cleanly!",
+          "note": "After a queen fork, always double-check the captured square is safe."
+        }
+      ]
+    },
+    {
+      "id": "fk-black-counter",
+      "category": "Forks",
+      "title": "Black Knight Fork (c2)",
+      "difficulty": "Beginner",
+      "icon": "♞",
+      "duration": "2 min",
+      "summary": "Spot enemy king-and-rook forks when playing Black — punish uncastled kings!",
+      "fen": "4k3/8/8/8/3n4/8/PP3PPP/R3K2R b KQ - 0 1",
+      "steps": [
+        {
+          "move": "Nc2+",
+          "instruction": "Fork White’s king and a1 rook with Nc2+!",
+          "note": "An uncastled king on e1 is a magnet for knight forks on c2 and f2."
+        },
+        {
+          "oppMove": "Kd2",
+          "note": "White steps the king off e1."
+        },
+        {
+          "move": "Nxa1",
+          "instruction": "Capture the rook on a1!",
+          "note": "Remember to guard c2 and f2 whenever an enemy knight crosses the center."
+        }
+      ]
+    },
+    {
+      "id": "fk-pawn-fork",
+      "category": "Forks",
+      "title": "Pawn Fork: Giant Killer",
+      "difficulty": "Beginner",
+      "icon": "♟",
+      "duration": "2 min",
+      "summary": "Even your cheapest piece — a humble pawn — can fork two minor pieces at once!",
+      "fen": "4k3/8/8/2n1b3/8/2PP4/8/4K3 w - - 0 1",
+      "steps": [
+        {
+          "move": "d4",
+          "instruction": "Push your pawn to d4 (guarded by c3!) to fork BOTH knight and bishop!",
+          "note": "With the c3 pawn guarding d4, Black cannot take back and must lose a full piece!"
+        },
+        {
+          "oppMove": "Nd7",
+          "note": "Black saves the knight."
+        },
+        {
+          "move": "dxe5",
+          "instruction": "Capture the bishop cleanly!",
+          "note": "Pawn forks are one of the highest-ROI tactics in beginner & intermediate games."
+        }
+      ]
+    },
+    {
+      "id": "fk-family-f7",
+      "category": "Forks",
+      "title": "Family Fork: King & Queen",
+      "difficulty": "Intermediate",
+      "icon": "♞",
+      "duration": "3 min",
+      "summary": "The dream tactic: fork the enemy king and queen with a single knight leap.",
+      "fen": "4k3/8/4N3/3q4/8/8/8/4R1K1 w - - 0 1",
+      "steps": [
+        {
+          "move": "Nc7+",
+          "instruction": "Unleash DOUBLE CHECK while attacking the queen on d5!",
+          "note": "Because BOTH knight and rook check the king, Black cannot take the knight!"
+        },
+        {
+          "oppMove": "Kd7",
+          "note": "The king has no choice but to flee."
+        },
+        {
+          "move": "Nxd5",
+          "instruction": "Take the Black queen cleanly!",
+          "note": "Double check + fork is one of the most devastating patterns in chess."
+        }
+      ]
+    },
+    {
+      "id": "fk-bishop-fork",
+      "category": "Forks",
+      "title": "Bishop Fork on Two Rooks",
+      "difficulty": "Intermediate",
+      "icon": "♝",
+      "duration": "2 min",
+      "summary": "Place your bishop in the center to hit two heavy pieces on opposite diagonals at once.",
+      "fen": "r3k3/7r/8/8/8/5B2/8/6K1 w - - 0 1",
+      "steps": [
+        {
+          "move": "Bc6+",
+          "instruction": "Give check on c6 while attacking the a8 rook!",
+          "note": "Check + fork guarantees winning the rook because Black must answer check."
+        },
+        {
+          "oppMove": "Kd8",
+          "note": "Black steps the king out of check."
+        },
+        {
+          "move": "Bxa8",
+          "instruction": "Capture the rook on a8 cleanly!",
+          "note": "Active centralized bishops create surprising double attacks across the whole board."
+        }
+      ]
+    },
+    {
+      "id": "ps-abs-pin",
+      "category": "Pins & Skewers",
+      "title": "Absolute Pin: Win the Queen",
+      "difficulty": "Beginner",
+      "icon": "📌",
+      "duration": "2 min",
+      "summary": "An absolute pin freezes a piece directly in front of the king — it legally cannot move away.",
+      "fen": "4k3/8/4q3/8/8/8/8/4R1K1 w - - 0 1",
+      "steps": [
+        {
+          "move": "Rxe6+",
+          "instruction": "Capture the pinned queen right off the e-file!",
+          "note": "Black’s queen was completely paralyzed because moving it exposed the king to check."
+        },
+        {
+          "oppMove": "Kd7",
+          "note": "The king steps away from check."
+        },
+        {
+          "move": "Re5",
+          "instruction": "Retreat your rook safely to enjoy a decisive material lead.",
+          "note": "Look for enemy pieces lined up with their king along any open file or diagonal."
+        }
+      ]
+    },
+    {
+      "id": "ps-diag-skewer",
+      "category": "Pins & Skewers",
+      "title": "Diagonal Bishop Skewer",
+      "difficulty": "Intermediate",
+      "icon": "⚡",
+      "duration": "2 min",
+      "summary": "A skewer is a reverse pin: force the valuable piece in front to move and win what stands behind it.",
+      "fen": "7r/8/5k2/8/8/8/8/2B3K1 w - - 0 1",
+      "steps": [
+        {
+          "move": "Bb2+",
+          "instruction": "Step onto the long a1–h8 diagonal to skewer king and rook!",
+          "note": "The king on f6 must step aside, leaving the rook on h8 helpless."
+        },
+        {
+          "oppMove": "Kg6",
+          "note": "Black tries to save the king."
+        },
+        {
+          "move": "Bxh8",
+          "instruction": "Snatch the undefended rook in the corner!",
+          "note": "Long diagonals are goldmines for bishop skewers in endgames."
+        }
+      ]
+    },
+    {
+      "id": "ps-rel-pin",
+      "category": "Pins & Skewers",
+      "title": "Pile Up on a Pinned Piece",
+      "difficulty": "Intermediate",
+      "icon": "📌",
+      "duration": "3 min",
+      "summary": "The golden rule of pins: when a piece can’t move, attack it again with another piece (PP on the PP!).",
+      "fen": "4k3/8/4n3/8/3P4/8/4R3/6K1 w - - 0 1",
+      "steps": [
+        {
+          "move": "d5",
+          "instruction": "Push your pawn to attack the pinned knight on e6!",
+          "note": "Because the knight is pinned to the e8 king by your rook, it cannot escape."
+        },
+        {
+          "oppMove": "Kd7",
+          "note": "Black unpins the king."
+        },
+        {
+          "move": "dxe6+",
+          "instruction": "Win the knight cleanly with check!",
+          "note": "PP on the PP = Put Pressure on the Pinned Piece!"
+        }
+      ]
+    },
+    {
+      "id": "tm-disc-check",
+      "category": "Tactics & Mates",
+      "title": "Discovered Check Tactics",
+      "difficulty": "Intermediate",
+      "icon": "💥",
+      "duration": "3 min",
+      "summary": "Move one piece to reveal a hidden check from behind while attacking a huge target yourself!",
+      "fen": "3qk3/8/8/8/8/4B3/4R3/6K1 w - - 0 1",
+      "steps": [
+        {
+          "move": "Bb6+",
+          "instruction": "Move the bishop to b6 — unleashing discovered check AND hitting the queen!",
+          "note": "Discovered checks are deadly because the moving piece gets a free attack with tempo."
+        },
+        {
+          "oppMove": "Qe7",
+          "note": "Black blocks the check with the queen."
+        },
+        {
+          "move": "Rxe7+",
+          "instruction": "Capture the queen with check!",
+          "note": "Always look for enemy kings sitting on the same line as your rook or bishop."
+        }
+      ]
+    },
+    {
+      "id": "tm-backrank-deflect",
+      "category": "Tactics & Mates",
+      "title": "Back Rank Deflection Mate",
+      "difficulty": "Intermediate",
+      "icon": "🏰",
+      "duration": "3 min",
+      "summary": "Use a dramatic queen sacrifice to pull away the last defender of the enemy back rank.",
+      "fen": "3r2k1/5ppp/8/8/8/4Q3/5PPP/4R1K1 w - - 0 1",
+      "steps": [
+        {
+          "move": "Qe8+",
+          "instruction": "Sacrifice your queen on e8!",
+          "note": "Black’s rook is overloaded guarding the 8th rank and MUST capture."
+        },
+        {
+          "oppMove": "Rxe8",
+          "note": "Black accepts the queen."
+        },
+        {
+          "move": "Rxe8#",
+          "instruction": "Checkmate! Back-rank knockout.",
+          "note": "When a defender is tied down, deflection breaks the whole fortress."
+        }
+      ]
+    },
+    {
+      "id": "tm-smothered",
+      "category": "Tactics & Mates",
+      "title": "Smothered Corner Checkmate",
+      "difficulty": "Beginner",
+      "icon": "♞",
+      "duration": "2 min",
+      "summary": "When the enemy king is boxed in by its own pieces, a single knight jump ends the game.",
+      "fen": "6rk/6pp/8/6N1/8/8/6PP/6K1 w - - 0 1",
+      "steps": [
+        {
+          "move": "Nf7#",
+          "instruction": "Deliver pure Smothered Checkmate on f7!",
+          "note": "Because the rook on g8 and pawns on g7/h7 block every flight square, the king cannot escape!"
+        }
+      ]
+    },
+    {
+      "id": "tm-arabian",
+      "category": "Tactics & Mates",
+      "title": "The Arabian Mate Pattern",
+      "difficulty": "Beginner",
+      "icon": "♜",
+      "duration": "2 min",
+      "summary": "One of the oldest checkmate patterns in chess: rook and knight teaming up in the corner.",
+      "fen": "7k/5R2/5N2/8/8/8/8/6K1 w - - 0 1",
+      "steps": [
+        {
+          "move": "Rh7#",
+          "instruction": "Slide the rook to h7 for checkmate!",
+          "note": "The knight both guards h7 AND takes away the g8 escape square."
+        }
+      ]
+    },
+    {
+      "id": "tm-mate3-backrank",
+      "category": "Tactics & Mates",
+      "title": "Mate in 3: Remove Defenders",
+      "difficulty": "Advanced",
+      "icon": "👑",
+      "duration": "3 min",
+      "summary": "Eliminate one back-rank defender first, then deflect the second for a forced checkmate.",
+      "fen": "r2r2k1/5ppp/8/8/8/4Q3/5PPP/R3R1K1 w - - 0 1",
+      "steps": [
+        {
+          "move": "Rxa8",
+          "instruction": "Start by capturing the rook on a8 to eliminate one defender!",
+          "note": "Notice Black’s other rook must recapture and stay tied to the 8th rank."
+        },
+        {
+          "oppMove": "Rxa8",
+          "note": "Black recaptures."
+        },
+        {
+          "move": "Qe8+",
+          "instruction": "Now deflect the last defender with a queen sacrifice!",
+          "note": "The classic 1-2 punch."
+        },
+        {
+          "oppMove": "Rxe8",
+          "note": "Black is forced to capture."
+        },
+        {
+          "move": "Rxe8#",
+          "instruction": "Checkmate!",
+          "note": "Count defenders first — remove one, deflect the other."
+        }
+      ]
     }
   ],
   "SAMPLE_GAMES": [
@@ -4412,6 +4767,10 @@ if (typeof self !== 'undefined') {
 
     // Lesson state
     lessonCategory: 'All',
+    customLessons: [],
+    unlimitedTopic: 'Forks',
+    unlimitedCount: 0,
+    unlimitedActive: false,
     activeLesson: LESSONS[0],
     lessonGame: new ChessGame(LESSONS[0].fen),
     lessonStepIdx: 0,
@@ -5144,10 +5503,206 @@ if (typeof self !== 'undefined') {
   }
 
   // =========================================================================
-  // LESSONS
+  // LESSONS & UNLIMITED PROCEDURAL TACTICS GENERATOR (FORKS, PINS, SKEWERS, MATES)
   // =========================================================================
+  function allLessons() {
+    return [...LESSONS, ...(state.customLessons || [])];
+  }
+
+  function mirrorFenAndMoves(lesson, flipH, flipV) {
+    // Only transform tactical/endgame lessons without castling rights
+    const parts = lesson.fen.split(' ');
+    if (parts[2] && parts[2] !== '-') return null;
+    const files = 'abcdefgh';
+    const ranks = '87654321';
+    const mapSq = (sq) => {
+      let c = files.indexOf(sq[0]);
+      let r = ranks.indexOf(sq[1]);
+      if (flipH) c = 7 - c;
+      if (flipV) r = 7 - r;
+      return files[c] + ranks[r];
+    };
+
+    const rows = parts[0].split('/').map((row) => {
+      const cells = [];
+      for (const ch of row) {
+        if (ch >= '1' && ch <= '8') { for (let k = 0; k < Number(ch); k++) cells.push(null); }
+        else cells.push(ch);
+      }
+      return cells;
+    });
+
+    const newGrid = Array.from({ length: 8 }, () => Array(8).fill(null));
+    for (let r = 0; r < 8; r++) {
+      for (let c = 0; c < 8; c++) {
+        const ch = rows[r][c];
+        if (!ch) continue;
+        const nr = flipV ? 7 - r : r;
+        const nc = flipH ? 7 - c : c;
+        newGrid[nr][nc] = flipV ? (ch === ch.toUpperCase() ? ch.toLowerCase() : ch.toUpperCase()) : ch;
+      }
+    }
+    const newFenRows = newGrid.map((row) => {
+      let s = '', emp = 0;
+      for (const ch of row) {
+        if (!ch) emp++;
+        else { if (emp) { s += emp; emp = 0; } s += ch; }
+      }
+      if (emp) s += emp;
+      return s;
+    });
+    const newTurn = flipV ? (parts[1] === 'w' ? 'b' : 'w') : parts[1];
+    const newFen = `${newFenRows.join('/')} ${newTurn} - - 0 1`;
+
+    // Replay original lesson to capture UCI moves, then map each square
+    const origG = new ChessGame(lesson.fen);
+    const transG = new ChessGame(newFen);
+    const newSteps = [];
+    for (const st of lesson.steps) {
+      const mvStr = st.move || st.oppMove;
+      const origRec = origG.move(mvStr);
+      if (!origRec) return null;
+      const mFrom = mapSq(origRec.from);
+      const mTo = mapSq(origRec.to);
+      const transRec = transG.move({ from: mFrom, to: mTo, promotion: origRec.promotion || undefined });
+      if (!transRec) return null;
+      if (st.move) newSteps.push({ move: transRec.san, instruction: st.instruction, note: st.note });
+      else newSteps.push({ oppMove: transRec.san, note: st.note });
+    }
+    const tag = flipH && flipV ? 'Color Flip + Mirror' : flipV ? 'Color Flipped' : flipH ? 'Mirrored' : 'Classic';
+    return {
+      ...lesson,
+      id: `${lesson.id}-u-${flipH ? 'h' : ''}${flipV ? 'v' : ''}-${Date.now()}`,
+      title: `${lesson.title} (${tag})`,
+      fen: newFen,
+      steps: newSteps,
+      isUnlimited: true
+    };
+  }
+
+  function puzzleToLesson(pz) {
+    const prep = preparePuzzle(pz);
+    if (!prep.validationLine.length) return null;
+    const g = new ChessGame(prep.startFen);
+    const steps = [];
+    for (let i = 0; i < prep.validationLine.length; i++) {
+      const rec = g.move(prep.validationLine[i]);
+      if (!rec) break;
+      if (i % 2 === 0) {
+        steps.push({
+          move: rec.san,
+          instruction: i === 0 ? (pz.hint || 'Find the best winning tactical move!') : 'Keep up the attack — find the winning follow-up!',
+          note: i === prep.validationLine.length - 1 ? (pz.explanation || 'Tactic solved!') : 'Sharp move!'
+        });
+      } else {
+        steps.push({ oppMove: rec.san, note: 'Opponent responds.' });
+      }
+    }
+    if (!steps.length) return null;
+    const isFork = (pz.themes || []).some(t => /fork/i.test(t));
+    const isPS = (pz.themes || []).some(t => /pin|skewer/i.test(t));
+    return {
+      id: `pzles-${pz.id}-${Date.now()}`,
+      category: isFork ? 'Forks' : isPS ? 'Pins & Skewers' : 'Tactics & Mates',
+      title: pz.title || 'Tactical Drill',
+      difficulty: (pz.rating || 1200) < 900 ? 'Beginner' : (pz.rating || 1200) < 1300 ? 'Intermediate' : 'Advanced',
+      icon: isFork ? '♞' : isPS ? '⚡' : '👑',
+      duration: '1 min',
+      summary: pz.explanation || `Rated ${pz.rating || 1200} tactical pattern.`,
+      fen: prep.startFen,
+      steps,
+      isUnlimited: true
+    };
+  }
+
+  function generateUnlimitedLesson(topic) {
+    const chosenTopic = topic || state.unlimitedTopic || 'Forks';
+    state.unlimitedTopic = chosenTopic;
+    state.unlimitedCount++;
+    state.unlimitedActive = true;
+
+    const topicNorm = chosenTopic.toLowerCase();
+    const matchCat = (cat) => {
+      const c = String(cat || '').toLowerCase();
+      if (topicNorm === 'all') return ['forks', 'pins & skewers', 'tactics & mates', 'middlegame strategy', 'endgame strategy'].includes(c);
+      return c === topicNorm || c.includes(topicNorm);
+    };
+
+    const lessonPool = allLessons().filter(l => matchCat(l.category));
+    const pzPool = allPuzzles().filter(p => {
+      if (topicNorm === 'all') return true;
+      const ths = (p.themes || []).map(t => String(t).toLowerCase());
+      if (topicNorm.includes('fork')) return ths.some(t => t.includes('fork'));
+      if (topicNorm.includes('pin') || topicNorm.includes('skewer')) return ths.some(t => t.includes('pin') || t.includes('skewer'));
+      if (topicNorm.includes('mate') || topicNorm.includes('tactic')) return ths.some(t => t.includes('mate') || t.includes('backrank') || t.includes('sacrifice') || t.includes('deflection') || t.includes('discovered'));
+      return false;
+    });
+
+    // Mix mirrored/color-flipped lessons & converted tactical puzzles for true endless variety
+    let generated = null;
+    if (lessonPool.length && (Math.random() < 0.68 || !pzPool.length)) {
+      const base = lessonPool[Math.floor(Math.random() * lessonPool.length)];
+      const flipH = Math.random() < 0.5;
+      const flipV = Math.random() < 0.45;
+      generated = (flipH || flipV) ? (mirrorFenAndMoves(base, flipH, flipV) || base) : { ...base, isUnlimited: true };
+    } else if (pzPool.length) {
+      const pz = pzPool[Math.floor(Math.random() * pzPool.length)];
+      generated = puzzleToLesson(pz);
+    }
+    if (!generated) generated = allLessons().find(l => l.category === 'Forks') || LESSONS[0];
+
+    state.activeLesson = generated;
+    state.lessonGame = new ChessGame(generated.fen);
+    state.lessonStepIdx = 0;
+    state.lessonDone = false;
+    state.hintArrow = null;
+    state.selectedSq = null; state.legalTargets = [];
+    advanceLessonOpp();
+    state.hub = 'learn'; state.sub = 'board';
+    render();
+  }
+
+  async function importCustomLessons(text) {
+    const raw = (text || '').trim(); if (!raw) return;
+    let list = [];
+    try {
+      const parsed = JSON.parse(raw);
+      list = Array.isArray(parsed) ? parsed : [parsed];
+    } catch (e) { toast('Invalid JSON: ' + e.message, '#ca3431'); return; }
+    const added = [];
+    for (const item of list) {
+      if (!item || !item.fen || !Array.isArray(item.steps) || !item.steps.length) continue;
+      try {
+        const g = new ChessGame(item.fen);
+        let ok = true;
+        for (const st of item.steps) {
+          if (!g.move(st.move || st.oppMove)) { ok = false; break; }
+        }
+        if (!ok) continue;
+        const lesson = {
+          id: item.id || ('cust-les-' + Date.now() + '-' + added.length),
+          category: item.category || 'Forks',
+          title: item.title || 'Custom Tactical Lesson',
+          difficulty: item.difficulty || 'Intermediate',
+          icon: item.icon || '♞',
+          duration: item.duration || '2 min',
+          summary: item.summary || 'Custom imported interactive lesson.',
+          fen: item.fen,
+          steps: item.steps
+        };
+        added.push(lesson);
+      } catch {}
+    }
+    if (!added.length) { toast('No valid lessons found (need fen + legal steps).', '#fa9f1b'); return; }
+    state.customLessons = [...added, ...(state.customLessons || [])];
+    await DB.setMeta('customLessons', state.customLessons);
+    toast(`Added ${added.length} custom lesson${added.length > 1 ? 's' : ''}!`, '#81b64c');
+    render();
+  }
+
   function openLesson(id) {
-    const lesson = LESSONS.find(l => l.id === id) || LESSONS[0];
+    const lesson = allLessons().find(l => l.id === id) || LESSONS[0];
+    state.unlimitedActive = false;
     state.activeLesson = lesson;
     state.lessonGame = new ChessGame(lesson.fen);
     state.lessonStepIdx = 0;
@@ -5169,12 +5724,14 @@ if (typeof self !== 'undefined') {
     }
     if (state.lessonStepIdx >= l.steps.length) {
       state.lessonDone = true;
-      if (!state.completedLessons.includes(l.id)) {
+      if (!l.isUnlimited && !state.completedLessons.includes(l.id)) {
         state.completedLessons.push(l.id);
         DB.setMeta('completedLessons', state.completedLessons);
       }
       Sound.play('correct', state.settings.sound);
-      state.lessonFeedback = 'Lesson Complete! Tap "Practice vs Bot" to play from this exact position.';
+      state.lessonFeedback = state.unlimitedActive
+        ? 'Solved! Tap "Next Infinite →" for another fresh variation or "Practice vs Bot".'
+        : 'Lesson Complete! Tap "Practice vs Bot" or "Next Infinite →" to keep drilling.';
     } else {
       state.lessonFeedback = l.steps[state.lessonStepIdx].instruction || 'Make the highlighted move.';
     }
@@ -5591,21 +6148,23 @@ if (typeof self !== 'undefined') {
 
   function renderLearnHub() {
     const assets = window.VchessAssets || {};
-    const next = LESSONS.find(l => !state.completedLessons.includes(l.id)) || LESSONS[0];
+    const total = allLessons().length;
+    const next = allLessons().find(l => !state.completedLessons.includes(l.id)) || LESSONS[0];
     return `${renderTopBar('Learn')}
       <div class="hub-layout">
         <div class="hub-hero learn-theme" style="background-image:url('${assets.learnHero || ''}')">
-          <div class="hub-hero-title">${ICONS.learn}<span>Learn</span><span style="margin-left:auto;font-size:13.5px;color:#bfe0ff;">${state.completedLessons.length}/${LESSONS.length} Done</span></div>
+          <div class="hub-hero-title">${ICONS.learn}<span>Learn</span><span style="margin-left:auto;font-size:13.5px;color:#bfe0ff;">${state.completedLessons.length}/${total} Done</span></div>
           <div class="coach-bubble-row">
             <div class="avatar-lg">${getCoachAvatar()}</div>
             <div class="speech-bubble">Up next: <strong>${esc(next.title)}</strong> — ${esc(next.summary)}</div>
           </div>
-          <div style="font-size:12.5px;color:#e0def2;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,0.8);">Interactive lessons across Openings, Strategy &amp; Endgames</div>
+          <div style="font-size:12.5px;color:#e0def2;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,0.8);">Unlimited interactive drills for Forks, Pins, Skewers, Mates &amp; Openings</div>
         </div>
         <div class="hub-actions">
+          <button class="hub-action-btn" data-unlimited="Forks"><span class="hub-action-icon">${ICONS.puzzleRush}</span><span>Unlimited Forks &amp; Tactics</span><span class="hub-action-meta">∞ Free</span></button>
           <button class="hub-action-btn" data-action="play-coach"><span class="hub-action-icon">${getCoachAvatar()}</span><span>Play Coach</span><span class="hub-action-meta">Live Tips</span></button>
           <button class="hub-action-btn" data-go="learn:openings"><span class="hub-action-icon">${ICONS.openingsStack}</span><span>Learn an Opening</span><span class="hub-action-meta">5 Lines</span></button>
-          <button class="hub-action-btn" data-go="learn:library"><span class="hub-action-icon">${ICONS.lessonLibrary}</span><span>Lesson Library</span><span class="hub-action-meta">${LESSONS.length} Lessons</span></button>
+          <button class="hub-action-btn" data-go="learn:library"><span class="hub-action-icon">${ICONS.lessonLibrary}</span><span>Lesson Library</span><span class="hub-action-meta">${total} Lessons</span></button>
           <div class="hub-cta-bar">
             <button class="hub-close-btn" data-go="home" title="Home">×</button>
             <button class="btn-chess-primary" data-open-lesson="${next.id}">Next Lesson</button>
@@ -5775,31 +6334,52 @@ if (typeof self !== 'undefined') {
   }
 
   function renderLessonList(onlyOpenings) {
-    const list = onlyOpenings ? LESSONS.filter(l => l.category === 'Opening Learning') : (state.lessonCategory === 'All' ? LESSONS : LESSONS.filter(l => l.category === state.lessonCategory));
-    const cats = ['All', 'Opening Learning', 'Early Game', 'Middlegame Strategy', 'Endgame Strategy'];
+    const everything = allLessons();
+    const list = onlyOpenings
+      ? everything.filter(l => l.category === 'Opening Learning')
+      : (state.lessonCategory === 'All' ? everything : everything.filter(l => l.category === state.lessonCategory));
+    const cats = ['All', 'Forks', 'Pins & Skewers', 'Tactics & Mates', 'Opening Learning', 'Early Game', 'Middlegame Strategy', 'Endgame Strategy'];
     return `${renderTopBar(onlyOpenings ? 'Learn an Opening' : 'Lesson Library', 'learn')}
       <div class="page">
-        <div class="page-h"><h1>${onlyOpenings ? 'Opening Repertoire Drills' : 'Lesson Library'}</h1><p>${state.completedLessons.length}/${LESSONS.length} completed · Every lesson includes Practice vs Bot</p></div>
-        ${!onlyOpenings ? `<div class="pills">${cats.map(c => `<button class="pill${state.lessonCategory === c ? ' active' : ''}" data-lcat="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
+        <div class="page-h"><h1>${onlyOpenings ? 'Opening Repertoire Drills' : 'Unlimited Lesson Library'}</h1><p>${state.completedLessons.length}/${everything.length} completed · Start infinite mirrored/color-flipped drills below or import custom lessons!</p></div>
+        ${!onlyOpenings ? `
+          <div class="card">
+            <h3 style="margin-bottom:10px;">Infinite Tactical Drills (∞ Unlimited)</h3>
+            <div class="row-wrap">
+              <button class="btn-chess-primary sm" data-unlimited="Forks">∞ Infinite Forks</button>
+              <button class="btn-chess-dark sm teal" data-unlimited="Pins & Skewers">∞ Pins &amp; Skewers</button>
+              <button class="btn-chess-dark sm" data-unlimited="Tactics & Mates">∞ Back Rank &amp; Mates</button>
+              <button class="btn-chess-dark sm" data-unlimited="All">∞ All Topics Mix</button>
+            </div>
+          </div>
+          <div class="pills">${cats.map(c => `<button class="pill${state.lessonCategory === c ? ' active' : ''}" data-lcat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+        ` : ''}
         <div class="bot-grid">
           ${list.map(l => {
             const done = state.completedLessons.includes(l.id);
             return `<button class="bot-card${done ? ' selected' : ''}" style="text-align:left;" data-open-lesson="${l.id}">
               <div style="display:flex;justify-content:space-between;align-items:center;">
-                <span style="font-size:11px;font-weight:800;color:${done ? '#81b64c' : 'var(--text-dim)'};text-transform:uppercase;">${done ? '✓ Completed' : l.difficulty}</span>
-                <span style="font-size:11px;color:var(--text-dim);">${l.duration}</span>
+                <span style="font-size:11px;font-weight:800;color:${done ? '#81b64c' : 'var(--text-dim)'};text-transform:uppercase;">${done ? '✓ Completed' : l.category}</span>
+                <span style="font-size:11px;color:var(--text-dim);">${l.difficulty}</span>
               </div>
               <div style="font-size:16px;font-weight:850;color:#fff;">${esc(l.title)}</div>
               <div style="font-size:12px;color:var(--text-dim);">${esc(l.summary)}</div>
             </button>`;
           }).join('')}
         </div>
+        ${!onlyOpenings ? `
+          <div class="card">
+            <h3 style="margin-bottom:8px;">Add Custom Lessons (JSON)</h3>
+            <textarea class="textarea" id="les-import-ta" placeholder='[{"title":"My Fork","category":"Forks","fen":"...","steps":[{"move":"Nc7+","instruction":"Fork K & R!"},{"oppMove":"Kd7"},{"move":"Nxa8"}]}]'></textarea>
+            <button class="btn-chess-primary sm" style="margin-top:10px;" id="btn-les-imp">Save Custom Lessons</button>
+          </div>
+        ` : ''}
       </div>`;
   }
 
   function renderLessonBoard() {
     const l = state.activeLesson || LESSONS[0];
-    return `${renderTopBar(l.title, 'learn')}
+    return `${renderTopBar(state.unlimitedActive ? `∞ ${l.category} #${state.unlimitedCount}` : l.title, 'learn')}
       <div class="board-workspace">
         ${renderBoardColumn(
           { name: 'Opponent', rating: l.category, avatar: getBotAvatar('elena-1400') },
@@ -5809,17 +6389,24 @@ if (typeof self !== 'undefined') {
             <button class="tb-btn" id="les-hint">${ICONS.tbHint}<span>Show</span></button>
             <button class="tb-btn" id="les-reset">${ICONS.tbUndo}<span>Reset</span></button>
             <button class="tb-btn" id="les-practice">${ICONS.tbAnalysis}<span>Practice</span></button>
-            <button class="tb-btn" data-go="learn:library">${ICONS.tbOptions}<span>Library</span></button>
+            <button class="tb-btn" id="les-next-inf">${ICONS.tbForward}<span>Next ∞</span></button>
           </div>` }
         )}
         <aside class="side-panel">
-          <div class="panel-head"><div><div class="panel-title">${esc(l.title)}</div><div class="panel-sub">${esc(l.category)} · ${l.duration}</div></div></div>
+          <div class="panel-head"><div><div class="panel-title">${esc(l.title)}</div><div class="panel-sub">${esc(l.category)} · ${l.difficulty}</div></div></div>
           <div class="panel-body">
             <div style="font-size:13px;color:var(--text-sub);">${esc(l.summary)}</div>
             <div class="status-box ${state.lessonDone ? 'ok' : 'info'}">${esc(state.lessonFeedback)}</div>
             <div class="grid-2">
               <button class="btn-chess-dark sm" id="btn-les-hint" ${state.lessonDone ? 'disabled' : ''}>Show Move</button>
-              <button class="btn-chess-primary sm" id="btn-les-practice">Practice vs Bot</button>
+              <button class="btn-chess-primary sm" id="btn-les-next-inf">Next Infinite →</button>
+            </div>
+            <div class="grid-2">
+              <button class="btn-chess-dark sm" id="btn-les-practice">Practice vs Bot</button>
+              <button class="btn-chess-dark sm" data-go="learn:library">All Lessons</button>
+            </div>
+            <div class="pills" style="margin-top:4px;">
+              ${['Forks', 'Pins & Skewers', 'Tactics & Mates', 'All'].map(tp => `<button class="pill${state.unlimitedTopic === tp && state.unlimitedActive ? ' active' : ''}" data-unlimited="${tp}">${tp}</button>`).join('')}
             </div>
           </div>
         </aside>
@@ -6182,6 +6769,7 @@ if (typeof self !== 'undefined') {
     }));
     qAll('[data-open-pz]', el => el.addEventListener('click', () => { state.puzzleMotif = 'All'; openPuzzle(Number(el.dataset.openPz), false); }));
     qAll('[data-open-lesson]', el => el.addEventListener('click', () => openLesson(el.dataset.openLesson)));
+    qAll('[data-unlimited]', el => el.addEventListener('click', () => generateUnlimitedLesson(el.dataset.unlimited)));
     qAll('[data-lcat]', el => el.addEventListener('click', () => { state.lessonCategory = el.dataset.lcat; render(); }));
     qAll('[data-motif]', el => el.addEventListener('click', () => { state.puzzleMotif = el.dataset.motif; render(); }));
     qAll('[data-sample]', el => el.addEventListener('click', () => { const sg = SAMPLE_GAMES.find(x => x.id === el.dataset.sample); if (sg) loadPgn(sg.pgn, sg.title); }));
@@ -6298,7 +6886,16 @@ if (typeof self !== 'undefined') {
       if (mv) { state.hintArrow = { from: mv.from, to: mv.to, color: '#2f9ae0' }; render(); }
     };
     on('les-hint', lesHint); on('btn-les-hint', lesHint);
-    on('les-reset', () => openLesson(state.activeLesson.id));
+    on('les-reset', () => {
+      if (!state.activeLesson) return;
+      state.lessonGame = new ChessGame(state.activeLesson.fen);
+      state.lessonStepIdx = 0; state.lessonDone = false; state.hintArrow = null;
+      state.selectedSq = null; state.legalTargets = [];
+      advanceLessonOpp(); render();
+    });
+    on('les-next-inf', () => generateUnlimitedLesson(state.unlimitedTopic || 'Forks'));
+    on('btn-les-next-inf', () => generateUnlimitedLesson(state.unlimitedTopic || 'Forks'));
+    on('btn-les-imp', () => importCustomLessons(document.getElementById('les-import-ta')?.value || ''));
     on('les-practice', () => startNewGame({ mode: 'bot', fen: state.lessonGame.fen(), playerColor: state.lessonGame.turn() }));
     on('btn-les-practice', () => startNewGame({ mode: 'bot', fen: state.lessonGame.fen(), playerColor: state.lessonGame.turn() }));
 
@@ -6379,6 +6976,7 @@ if (typeof self !== 'undefined') {
     state.attempts = await DB.getAll('attempts');
     state.bookmarks = await DB.getAll('bookmarks');
     state.completedLessons = await DB.getMeta('completedLessons', []);
+    state.customLessons = await DB.getMeta('customLessons', []);
     state.solvedPuzzleIds = await DB.getMeta('solvedPuzzleIds', []);
     state.botStats = await DB.getMeta('botStats', {});
     state.puzzleRating = await DB.getMeta('puzzleRating', 1100);
